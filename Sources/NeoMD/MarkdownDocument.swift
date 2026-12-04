@@ -81,14 +81,23 @@ final class MarkdownDocument: NSDocument {
         return lineEnding == "\r\n" ? Self.convertingLoneLFToCRLF(utf8) : utf8
     }
 
+    override func prepareSavePanel(_ savePanel: NSSavePanel) -> Bool {
+        guard super.prepareSavePanel(savePanel) else { return false }
+        savePanel.canCreateDirectories = true
+        if let folder = folderURL {
+            savePanel.directoryURL = folder
+        }
+        return true
+    }
+
     override func save(to url: URL, ofType typeName: String, for saveOperation: NSDocument.SaveOperationType,
                        completionHandler: @escaping (Error?) -> Void) {
         pendingSavedText = nil
         super.save(to: url, ofType: typeName, for: saveOperation) { [weak self] error in
-            if let self, error == nil, let saved = self.pendingSavedText {
-                self.lastSavedText = saved
-            }
-            if let self, error == nil {
+            if let self, error == nil, saveOperation != .saveToOperation {
+                if let saved = self.pendingSavedText {
+                    self.lastSavedText = saved
+                }
                 NotificationCenter.default.post(name: MarkdownDocument.didSave, object: self)
             }
             self?.pendingSavedText = nil

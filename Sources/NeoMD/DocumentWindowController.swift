@@ -49,12 +49,18 @@ final class DocumentWindowController: NSWindowController, NSToolbarDelegate, NSM
         updateModeSlot()
         NotificationCenter.default.addObserver(self, selector: #selector(settingsDidChange),
                                                name: Settings.didChange, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(documentFileURLDidChange),
+                                               name: MarkdownDocument.fileURLDidChange, object: document)
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
 
     // MARK: - Title
+
+    @objc private func documentFileURLDidChange(_ note: Notification) {
+        synchronizeWindowTitleWithDocumentName()
+    }
 
     override func synchronizeWindowTitleWithDocumentName() {
         super.synchronizeWindowTitleWithDocumentName()

@@ -117,6 +117,7 @@ The font panel sets only the font family. The Text size row sets the text size. 
 | ⌘, | Settings |
 | ⌘O | Open a file |
 | ⌘S | Save |
+| ⇧⌘S | Save As |
 | ⌘W | Close the window |
 | ⌘Z / ⇧⌘Z | Undo / redo |
 
